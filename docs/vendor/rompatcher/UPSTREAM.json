@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/marcrobledo/RomPatcher.js",
+  "commit": "3183884086825c3a57c72026234debcef1e2240c",
+  "license": "MIT",
+  "modifications": [
+    "vcdiff-stream.js (installer root) replaces BinFile.js, HashCalculator.js and RomPatcher.format.vcdiff.js: the RFC 3284 default code table and near/same address cache are taken from RomPatcher.format.vcdiff.js; decoding runs one window at a time against a source segment read from the File, with per-window Adler-32 checked, so neither the original nor the finished ISO is held in memory."
+  ],
+  "files": []
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install the GT PSP Career beta in your browser. Choose your ISO and save the beta copy.">
+  <title>GT PSP Career 1.3 beta 16</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; background: #101216; color: #f3f4f6; }
+    main { max-width: 660px; margin: 0 auto; padding: 44px 22px 72px; }
+    h1 { font-size: clamp(20px, 6.9vw, 42px); line-height: 1.1; letter-spacing: -.03em; margin: 0 0 18px; }
+    p { color: #c5cad3; line-height: 1.55; margin: 0; text-wrap: balance; }
+    .panel { background: #1a1d24; border: 1px solid #343945; border-radius: 16px; padding: 24px; margin-top: 28px; }
+    /* The file input covers the whole button, so a click, a tap, the keyboard and a dropped file all reach it. */
+    .pick { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 132px; box-sizing: border-box; padding: 20px; border-radius: 12px; background: #c7d2ff; color: #11131a; text-align: center; font-size: 22px; font-weight: 750; }
+    .pick:hover, .pick.over { background: #e1e6ff; }
+    .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+    .pick:has(input:disabled) { opacity: .5; }
+    .drop { font-size: 14px; font-weight: 500; margin-top: 4px; }
+    .pick:has(input:focus-visible) { outline: 3px solid #8ea9ff; outline-offset: 3px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #8ea9ff; outline-offset: 3px; }
+    progress { display: block; width: 100%; margin: 14px 0; accent-color: #8ea9ff; }
+    #status { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    #result h2 { margin: 0 0 8px; font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; }
+    .button { display: flex; align-items: center; justify-content: center; min-height: 60px; background: #c7d2ff; color: #11131a; border-radius: 12px; font-size: 20px; font-weight: 750; text-decoration: none; margin-top: 20px; }
+    .button:hover { background: #e1e6ff; }
+    button { font: inherit; cursor: pointer; }
+    #cancel, #copy { min-height: 44px; background: none; color: #c5cad3; border: 1px solid #626b7c; border-radius: 9px; padding: 9px 14px; }
+    #cancel, #note { margin-top: 14px; }
+    #facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 4px 0 14px; padding: 14px; border-radius: 10px; background: #12151b; font-size: 14px; }
+    #facts dt { color: #aeb6c4; }
+    #facts dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    #details { margin-top: 10px; }
+    .small { font-size: 14px; color: #aeb6c4; }
+    .private { margin-top: 14px; text-align: center; }
+    summary { cursor: pointer; padding: 11px 0; line-height: 22px; color: #aeb6c4; }
+    a { color: #aabbff; }
+    .help { margin-top: 20px; }
+    .help a { display: inline-block; padding: 11px 0; line-height: 22px; }
+    .help p a { padding: 12px 0; margin: -12px 0; }
+    .help p { margin-bottom: 14px; }
+    [hidden] { display: none !important; }
+    /* What is on screen: start, building, done or error. */
+    [data-state=building] :is(.lead, .pick, .private), [data-state=error] :is(.lead, .private), [data-state=done] :is(.lead, .private, .drop) { display: none; }
+    main:not([data-state=building]) #keep { display: none; }
+    [data-state=error] .pick { margin-top: 20px; min-height: 96px; }
+    [data-state=done] .pick { margin-top: 14px; min-height: 48px; padding: 10px; background: none; border: 1px solid #626b7c; color: #c5cad3; font-size: 16px; font-weight: 500; }
+    [data-state=start] #status:not(:empty) { margin-bottom: 14px; }
+    /* The result is on screen; the status only says it to a screen reader. */
+    :is([data-state=done], [data-state=error]) #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (hover: none) { .drop { display: none; } }
+    @media (max-width: 420px) { #facts { grid-template-columns: 1fr; gap: 0; } #facts dd { margin-bottom: 8px; } main { padding: 30px 16px 48px; } .panel { padding: 18px; } }
+  </style>
+  <script src="patch-config.js?v=20261228-b16" defer></script>
+  <script src="patcher.js?v=20261228-b16" defer></script>
+</head>
+<body>
+  <main data-state="start">
+    <h1>GT PSP Career 1.3 beta 16</h1>
+    <p class="lead">Choose your Career 1.2 or original game ISO, then save the beta.</p>
+
+    <div class="panel">
+      <p id="status" role="status" aria-live="polite"></p>
+      <progress id="progress" max="100" value="0" aria-label="Installation progress" hidden></progress>
+      <p id="keep">Do not close this page.</p>
+      <p id="note" class="small" role="note" hidden></p>
+      <button id="cancel" type="button" hidden>Cancel</button>
+      <div id="result" hidden>
+        <h2 id="result-title"></h2>
+        <p id="result-text"></p>
+        <a id="save-iso" class="button" hidden>Save beta ISO</a>
+        <div id="details" hidden>
+          <details id="more"><summary>Details</summary><dl id="facts"></dl></details>
+          <button id="copy" type="button">Copy details</button>
+        </div>
+      </div>
+      <label class="pick"><span id="pick-text">Choose ISO</span><span class="drop">or drop it here</span>
+        <input id="iso" type="file" accept=".iso,application/octet-stream" disabled></label>
+      <p class="small private">The file stays on your device.</p>
+      <noscript><p>Turn on JavaScript or <a href="https://github.com/Memetrix/gran-turismo-psp-career-beta/releases/tag/v1.3-beta16">install by hand</a>.</p></noscript>
+    </div>
+
+    <div class="help small">
+      <a href="https://discord.gg/3vD3b9vtvH">Help in Discord</a>
+      <details><summary>What is new, saves, manual install</summary>
+        <p><a href="https://github.com/Memetrix/gran-turismo-psp-career-beta/releases/tag/v1.3-beta16">What is new, what to test, known problems</a></p>
+        <p>The beta copies your career into its own save. Your 1.2 save stays as it is.</p>
+        <p>Works with Career 1.2 and the original game, USA or Europe. The patch files are on <a href="https://github.com/Memetrix/gran-turismo-psp-career-beta/releases/tag/v1.3-beta16">the same page</a>.</p>
+        <p>Want the finished version? <a href="https://memetrix.github.io/gran-turismo-psp-career/">Install 1.2</a></p>
+        <p>Uses <a href="https://github.com/marcrobledo/RomPatcher.js">RomPatcher.js</a> by Marc Robledo, <a href="vendor/rompatcher/LICENSE">MIT licence</a>.</p>
+      </details>
+    </div>
+  </main>
+</body>
+</html>
