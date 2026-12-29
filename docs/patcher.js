@@ -112,7 +112,7 @@
   copy.addEventListener('click', async () => {
     const lines = Array.from(facts.querySelectorAll('dt'), term => term.textContent + ': ' + term.nextElementSibling.textContent);
     try {
-      await navigator.clipboard.writeText('GT PSP Career installer 1.3 beta 16\n' + title.textContent + '\n' + lines.join('\n'));
+      await navigator.clipboard.writeText('GT PSP Career installer 1.3 beta 17\n' + title.textContent + '\n' + lines.join('\n'));
       copy.textContent = 'Copied';
     } catch (error) {
       // No access to the clipboard: select the text, so the player can copy it by hand.
