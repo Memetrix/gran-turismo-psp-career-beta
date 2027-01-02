@@ -1,4 +1,4 @@
-importScripts('patch-config.js?v=20261228-b16', 'vcdiff-stream.js?v=20261223-1', 'iso-info.js?v=20261228-1');
+importScripts('patch-config.js?v=20261230-b19', 'vcdiff-stream.js?v=20261223-1', 'iso-info.js?v=20261228-1');
 
 const CHUNK_BYTES = 4 * 1024 * 1024;
 // Finished ISOs live in this origin-private folder until the next run; the page never sees the folder itself.
@@ -89,7 +89,7 @@ function refusal(heading, message, info, sum) {
   const region = CAREER_DISCS[info.id];
   const originals = CAREER_PATCHES.filter(patch => !region || patch.region === region);
   for (const patch of originals) {
-    error.details.push(['Needed, ' + (patch.from === 'original' ? 'original ' : '1.2 ') + patch.region, count(patch.inputBytes) + ', CRC32 ' + Object.keys(patch.inputs).join(', ')]);
+    error.details.push(['Needed, ' + (patch.label || (patch.from === 'original' ? 'original ' : '1.2 ')) + patch.region, count(patch.inputBytes) + ', CRC32 ' + Object.keys(patch.inputs).join(', ')]);
   }
   return error;
 }
@@ -118,7 +118,7 @@ function refuseByKind(info) {
   return refusal('This is another game', 'Choose the ISO of Gran Turismo PSP, USA or Europe.', info);
 }
 
-const originalInstead = region => 'Choose your Career 1.2 or original ' + (ADJECTIVES[region] || region) + ' ISO: your career save carries over.';
+const originalInstead = region => 'Choose your beta 17, Career 1.2 or original ' + (ADJECTIVES[region] || region) + ' ISO: your career save carries over.';
 
 function refuseBySum(info, sum) {
   if (info.discBytes > info.size) {
