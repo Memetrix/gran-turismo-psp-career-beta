@@ -112,7 +112,7 @@
   copy.addEventListener('click', async () => {
     const lines = Array.from(facts.querySelectorAll('dt'), term => term.textContent + ': ' + term.nextElementSibling.textContent);
     try {
-      await navigator.clipboard.writeText('GT PSP Career installer 1.3 beta 19\n' + title.textContent + '\n' + lines.join('\n'));
+      await navigator.clipboard.writeText('GT PSP Career installer 1.3 beta 19.1\n' + title.textContent + '\n' + lines.join('\n'));
       copy.textContent = 'Copied';
     } catch (error) {
       // No access to the clipboard: select the text, so the player can copy it by hand.
@@ -141,7 +141,7 @@
     show('building');
     let current;
     try {
-      current = new Worker('patch-worker.js?v=20261230-b19');
+      current = new Worker('patch-worker.js?v=20270102-b191');
     } catch (error) {
       fail('The installer could not start', 'Try another browser or install by hand, see below.');
       return;
